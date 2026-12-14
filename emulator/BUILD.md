@@ -1,3 +1,11 @@
+# Integrated QA2 v0.9
+
+Download the [corresponding source archive](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-source-v0.9.zip) and follow `BUILD-Spikeout.txt` in its root. It includes the modified core, build scripts, prior integrated fixes, dependencies and licenses. [qa2-spike.patch](qa2-spike.patch) records the five native files changed since the December 2 Rent Hero QA2 build. The changes are already applied in the ZIP.
+
+Use the [code 11 base APK](https://github.com/OldManCraveGuitars-bit/XBOX-Rent-A-Hero-No1-Kr/releases/download/v1.1/hakuX-Integrated-QA2-RentHero-20261202.apk) to supply the unchanged Android frontend. Its SHA-256 is `b58d5ad610e5395832014ea79c29ad150ef230343156a2f96fa1557f61a69c09`. Provide your own keystore. A local build signed with another key cannot update an installed release in place.
+
+The following original instructions and the driver bootstrap in `build-emulator.sh` apply only to [v0.8](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/tree/v0.8/emulator).
+
 # Corresponding source: hakuX Spikeout KR v0.8
 
 This source archive accompanies `hakuX-Spikeout-KR-1.3.0-v0.8.apk`.

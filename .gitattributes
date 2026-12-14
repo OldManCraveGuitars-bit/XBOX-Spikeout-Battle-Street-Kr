@@ -3,3 +3,6 @@
 *.zip binary
 *.exe binary
 *.apk binary
+# Preserve unified diff context and verbatim upstream license text.
+emulator/qa2-spike.patch -whitespace
+docs/patcher-licenses/*OFL.txt -whitespace

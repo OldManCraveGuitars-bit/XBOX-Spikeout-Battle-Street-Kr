@@ -1,0 +1,33 @@
+{
+  "fonts": [
+    {
+      "font": "FOTsuraProDB14a4.BMF",
+      "glyphs_verified": 664,
+      "original_x86_initializer": true,
+      "original_x86_renderer": true,
+      "initializer_allocation_bytes": 176,
+      "passed": true
+    },
+    {
+      "font": "FOTsuraProDB18a4.BMF",
+      "glyphs_verified": 664,
+      "original_x86_initializer": true,
+      "original_x86_renderer": true,
+      "initializer_allocation_bytes": 176,
+      "passed": true
+    },
+    {
+      "font": "arialB14.BMF",
+      "glyphs_verified": 8,
+      "original_x86_initializer": true,
+      "original_x86_renderer": true,
+      "initializer_allocation_bytes": 176,
+      "passed": true
+    }
+  ],
+  "alternate_headings": 56,
+  "names": 61,
+  "records": 62,
+  "sections": 399,
+  "old_subtitle_catalogs_preserved": true
+}

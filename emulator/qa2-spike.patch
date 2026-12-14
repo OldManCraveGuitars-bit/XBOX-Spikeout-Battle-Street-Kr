@@ -1,0 +1,107 @@
+--- a/hakuX-1.3.0/native/dev/dev.h
++++ b/hakuX-1.3.0/native/dev/dev.h
+@@ -35,6 +35,7 @@
+ /* The MCPX APU (0xFE800000, IRQ 5) over guest RAM (native/dev/apu). */
+ struct NcVm;
+ void nc_dev_apu_init(struct NcVm *vm);
++void nc_dev_apu_set_title(uint32_t title);
+ /* A CPU thread waits for the GP DSP to take a DirectSound command (the word
+  * at host address word to clear): the APU runs its frames to completion
+  * meanwhile; returns when the word clears or after about a millisecond. */
+--- a/hakuX-1.3.0/native/dev/apu/vp/vp.c
++++ b/hakuX-1.3.0/native/dev/apu/vp/vp.c
+@@ -21,6 +21,17 @@
+ 
+ #include "native/dev/apu/apu_int.h"
+ #include "adpcm.h"
++#include "native/dev/dev.h"
++
++// Spikeout's Sofdec movie sends three stereo buffers to FL/FR, SL/SR,
++// and FC/LFE. Only the last buffer is not a normal left/right pair.
++// Publish once during boot, before the first DirectSound voice.
++static unsigned vp_spikeout;
++void nc_dev_apu_set_title(uint32_t title)
++{
++    __atomic_store_n(&vp_spikeout, title == 0x53450029u, __ATOMIC_RELAXED);
++}
++
+ #include "mix_inline.h"
+ #include "native/core/mmio.h"   /* nc_mmio_retry */
+ 
+@@ -2056,6 +2067,26 @@
+             g = fmax(g, attenuate(vol[b]) / hr);
+         }
+         g *= ea_value;
++        if (stereo && bin[0] == 2 && bin[1] == 3 &&
++            __atomic_load_n(&vp_spikeout, __ATOMIC_RELAXED) &&
++            vol[0] < 4095 && vol[1] < 4095 &&
++            vol[2] == 4095 && vol[3] == 4095 && vol[4] == 4095 &&
++            vol[5] == 4095 && vol[6] == 4095 && vol[7] == 4095 &&
++            !voice_get_mask_nolock(d, c, v, NV_PAVS_VOICE_CFG_FMT,
++                                   NV_PAVS_VOICE_CFG_FMT_DATA_TYPE)) {
++            // Fast VP monitor only. Leave DSP, gameplay panning, front and
++            // surround pairs alone. Split FC at -3 dB, low effects at -9 dB.
++            const float cg = 0.70710678f * ea_value * attenuate(vol[0]) /
++                             (1 << d->vp.submix_headroom[2]);
++            const float lg = 0.35355339f * ea_value * attenuate(vol[1]) /
++                             (1 << d->vp.submix_headroom[3]);
++            for (int i = 0; i < NUM_SAMPLES_PER_FRAME; ++i) {
++                const float mid = cg*samples[i][0] + lg*samples[i][1];
++                sample_buf[i][0] += mid;
++                sample_buf[i][1] += mid;
++            }
++            return;
++        }
+         for (int i = 0; i < NUM_SAMPLES_PER_FRAME; i++) {
+             sample_buf[i][0] += g*samples[i][0];
+             sample_buf[i][1] += g*samples[i][1];
+--- a/hakuX-1.3.0/native/core/core.c
++++ b/hakuX-1.3.0/native/core/core.c
+@@ -197,6 +197,8 @@
+                  "it yet.", name ? name + 1 : xbe_path);
+         return boot_failed(why);
+     }
++    nc_dev_apu_set_title(c->xbe.info.title_id);
++    nc_mm_set_title(c->xbe.info.title_id);
+     nc_kernel_title_loaded(&c->kernel, &c->disc, &c->xbe.file, c->xbe.fd, c->xbe.info.base,
+                            c->xbe.info.sizeof_image);
+     if (have_page) {
+--- a/hakuX-1.3.0/native/kernel/mm.c
++++ b/hakuX-1.3.0/native/kernel/mm.c
+@@ -50,6 +50,11 @@
+ static Contig g_contig[MAX_CONTIG];
+ static unsigned g_ncontig;
+ static uint32_t g_gpu_instance_end;
++static bool spikeout_reuse;
++void nc_mm_set_title(uint32_t title)
++{
++    spikeout_reuse = title == 0x53450029u;
++}
+ 
+ void nc_mm_usage(NcKernel *k, uint32_t *contig_bytes, uint32_t *virtual_bytes, unsigned *contig_blocks)
+ {
+@@ -577,6 +582,14 @@
+         return 0;
+     }
+     s_failed = 0;
++    if (spikeout_reuse) {
++        /* Character swaps reuse a whole block of recently freed GPU pages.
++         * Run the host write barrier before clearing them. Reset stale view
++         * permissions for the new allocation even if tracking was dropped
++         * on free. The VM keeps active no-access guards intact. */
++        nc_vm_will_write(NC_CONTIG_WINDOW | pa, size);
++        nc_vm_protect_pages(k->vm, pa, size / NC_PAGE, false);
++    }
+     memset(k->vm->ram + pa, 0, size);
+     /* An aligned block below another leaves the pages its alignment skipped
+      * free between them, and virtual memory takes the highest free pages:
+--- a/hakuX-1.3.0/native/kernel/kernel.h
++++ b/hakuX-1.3.0/native/kernel/kernel.h
+@@ -303,6 +303,7 @@
+ void nc_pool_free(NcKernel *k, uint32_t va, uint32_t size);
+ /* mm.c: physical memory held by contiguous allocations and by committed
+  * virtual memory (bytes), and the number of contiguous blocks. */
++void nc_mm_set_title(uint32_t title);
+ void nc_mm_usage(NcKernel *k, uint32_t *contig_bytes, uint32_t *virtual_bytes, unsigned *contig_blocks);
+ /* mm.c: frees the contiguous blocks that code in [lo, hi) allocated (a mod's
+  * buffers once its code is gone); returns their bytes. */

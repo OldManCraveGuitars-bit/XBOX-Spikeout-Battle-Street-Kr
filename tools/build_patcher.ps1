@@ -8,7 +8,7 @@ $patcherPreviousPythonPath = $env:PYTHONPATH
 try {
     $env:PYTHONPATH = Join-Path $releaseRoot 'patcher'
     & $Python -m PyInstaller --noconfirm --clean --onefile --windowed `
-        --name 'Spikeout-Battle-Street-Kr-Patcher-v0.8' `
+        --name 'Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2' `
         --add-data "$dataPath;." --paths (Join-Path $releaseRoot 'patcher') `
         --distpath (Join-Path $releaseRoot 'dist') `
         --workpath (Join-Path $releaseRoot 'build\pyinstaller') `

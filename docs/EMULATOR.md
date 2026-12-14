@@ -1,35 +1,29 @@
-# 전용 Android 에뮬레이터 v0.8
+# hakuX Integrated QA2 · 코드 12
 
-이 APK는 **hakuX 1.3.0 기반 드라이버 개조판**이며 원 개발자의 공식 배포가 아닙니다. 원본 hakuX v1.3.0의 커밋은 `a90f01ee4629977b36a76175cbd781d383056293`입니다.
+**[Android 통합 QA2 APK 다운로드](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-v0.9.apk)** · [대응 소스와 라이선스](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-source-v0.9.zip) · [SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-SHA256SUMS.txt)
 
-## 변경 내용
+**hakuX Integrated QA2**를 한 번 설치하면 령 II, 환마 귀무자, 렌타 히어로 No.1, 스파이크아웃을 실행할 수 있습니다. 네 릴리스에 같은 파일을 첨부했습니다. 파일명의 Spikeout은 이번에 추가한 수정 대상을 가리킵니다.
 
-- `HLE_XBE_MAX_SECTIONS`: 256 → 512. 원본 게임의 398개 구역 및 v0.8 롬의 399개 구역을 읽기 위한 변경입니다.
-- 검증한 **Mesa Turnip 26.0.0-R8** 패키지 동봉. Qualcomm KGSL/Adreno 드라이버 로딩을 지원하는 환경에서 첫 실행 때 앱 내부에 풀고 활성화합니다.
-- 앱 이름 `hakuX Spikeout KR`, 버전 `1.3.0-spikeout-kr-v0.8`, 버전 코드 10.
-- 별도 설치 식별자 `com.rfandango.haku_x.spikeoutqa`. 기존 QA 설치본의 서명을 유지해 업데이트할 수 있으며, 공식 앱과 별도입니다.
-- 처음 설정할 때 해상도 1배, 콘솔 드라이브 시간 재현 끄기, 네트워크 끄기, 디버그 지연 표시 끄기를 기본값으로 지정합니다. 이미 저장된 해당 설정값은 유지합니다.
-- Android NDK r30을 선택할 수 있는 빌드 속성을 추가했습니다.
-- 고정한 libslirp 4.7.0의 콜백 형식에 맞춰 NAT 코드의 반환 타입 이름을 `ssize_t`로 맞췄습니다.
+- **렌타 히어로용 QA2를 쓰고 있다면** 앱을 삭제하지 말고 업데이트하세요. 같은 패키지와 서명을 사용해 기존 설정과 세이브를 유지합니다.
+- **QA1, FFII QA, Spikeout KR 또는 공식 앱을 쓴다면** QA2가 별도 설치됩니다. 원래 앱의 Xbox 하드 디스크 메뉴에서 일반 세이브를 ZIP으로 내보내고 QA2로 가져오세요. 같은 슬롯은 교체되므로 먼저 백업하고, 새 앱에서 불러오기를 확인할 때까지 기존 앱을 보관하세요.
+- hakuX 1.3.0 기반 비공식 테스트판입니다. ARM64 Android 9 이상과 Vulkan 지원 GPU가 필요합니다. 기존 드라이버 설정을 유지하며 Turnip을 자동 설치하지 않습니다. 기기에 따라 별도 호환 드라이버가 필요할 수 있습니다.
 
-**Mesa 드라이버만 순정 1.3.0에 넣으면 게임 실행 파일 로더의 256개 제한은 그대로입니다.** 따라서 동일한 드라이버를 선택해도 이 게임의 원본·한글판 실행 실패를 해결하지 못합니다. 전용 APK의 로더 수정과 그래픽 드라이버 변경은 별개의 변경입니다.
+령 II 촬영 화면 백화, 귀무자 배경 가림, 렌타 히어로 부팅 문제와 스파이크아웃 실행 파일 로드 제한 수정을 유지했습니다. 이번에는 스파이크아웃의 동영상 대사를 양쪽으로 출력하고 트레이닝에서 캐릭터 교체 중 종료되는 문제를 수정했습니다.
 
-확인 환경은 Android 13 / Adreno 740입니다. 다른 GPU에는 별도 호환 그래픽 드라이버가 필요할 수 있습니다. 현재 PC 에뮬레이터에서 정상 플레이를 확인하지 못했으며, PC 지원용 APK가 아닙니다. PC·다른 에뮬레이터는 호환성이 개선된 후속 버전을 기다리거나 패치 실행이 가능한 Xbox 실기를 고려해주세요. 실기 실행은 미검증입니다.
+패키지는 `com.rfandango.haku_x.integratedqa`, 버전은 `1.3.0-integrated-qa2-spike09`입니다. 초기 동작을 확인한 환경은 Android 13, Adreno 740, Turnip Gen8 V38입니다. QA2는 디버깅이 가능한 테스트 빌드입니다. 신뢰하는 기기에서 사용하고 개인정보가 들어 있는 전체 백업은 공개하지 마세요.
 
-일부 배경 광원의 미세한 그래픽 깨짐이 남아 있습니다. v0.8의 새 자막 테두리와 드라이버 자동 설치 흐름은 기기 연결이 끊긴 뒤 추가됐으므로 실기 재검증 전입니다. 동봉 드라이버와 네이티브 코어는 정상 화면을 확인한 기존 검증본과 동일합니다.
+## 동영상 음성
 
-## 드라이버 출처와 무결성
+원본과 한글판의 영상 15개를 대조한 결과 모두 동일했습니다. 스파이크아웃의 동영상 재생 때 중앙 대사와 저역 효과를 좌우로 나누도록 에뮬레이터를 수정했습니다. 일반 스테레오 효과의 좌우 배치는 유지합니다.
 
-- 원 배포: https://github.com/K11MCH1/AdrenoToolsDrivers/releases/tag/v26.0.0-rc08
-- 파일: `Turnip_v26.0.0_R8.zip`
-- 크기: 3,478,359 bytes
-- SHA-256: `e634db0f929e2205e95511c769071817d0390180ec72c8e690bc76375e813715`
-- APK는 이 해시와 일치하는 패키지를 동봉하며, 처음 적용할 때도 해시를 확인합니다.
+오프닝 37~45초 구간의 48 kHz PCM에서 중앙 채널이 왼쪽과 오른쪽에 섞인 비율을 추정했습니다. 수치는 이어폰에서 측정한 음압과는 다릅니다.
 
-## 대응 소스와 빌드
+| 측정 조건 | 왼쪽 | 오른쪽 |
+| --- | ---: | ---: |
+| 일본판과 기존 코어 | 0.80974 | 0.00018 |
+| v0.8과 기존 코어 | 0.80961 | 0.00014 |
+| v0.9와 수정 코어 | 0.57257 | 0.57274 |
 
-릴리스의 `hakuX-Spikeout-KR-source-v0.8.zip`에는 수정된 hakuX 소스, 실제로 사용한 FEX 소스와 네이티브 의존성, 수정 차이, 라이선스 및 빌드 스크립트가 포함됩니다. 서명 개인 키와 기기 데이터는 포함하지 않습니다.
+[측정 기록](audio-report.json) · [APK 검사](apk-verification.json) · [빌드 안내](../emulator/BUILD.md) · [이전 v0.8 전용판 안내](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/blob/v0.8/docs/EMULATOR.md)
 
-소스 묶음을 푼 뒤 그 안의 `BUILD.md`와 `build-emulator.sh`를 따르세요. JDK 21, Android SDK 36 / Build Tools 36.1.0, NDK r30과 CMake/Ninja가 필요합니다. 사용한 네이티브 CPU 대상은 `armv8.2-a+fp16+dotprod+rcpc`입니다. Kotlin/Android 라이브러리는 Gradle이 저장소에서 받습니다.
-
-동일 기능을 다시 빌드할 수 있도록 소스를 제공하지만, 로컬 디버그 서명과 빌드 시각 등으로 APK의 전체 파일 해시는 달라질 수 있습니다.
+QA2는 위 측정에 쓴 음성 수정을 통합했습니다. 배포 APK에는 측정용 녹음 코드를 넣지 않았습니다. 변경 소스는 [hakuX v1.3.0](https://github.com/rfandango/hakuX/tree/v1.3.0) 기반으로 GPL-3.0-or-later와 각 의존성 라이선스를 따릅니다.

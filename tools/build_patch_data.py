@@ -1,44 +1,44 @@
-"""Build a source-dependent XOR delta bundle; never include a game image."""
 from pathlib import Path
-import argparse,hashlib,json,struct,sys,zipfile,zlib
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'patcher'))
-from engine import Disc
-
-def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('--original',type=Path,required=True)
-    p.add_argument('--patched',type=Path,required=True)
-    p.add_argument('--source-manifest',type=Path,required=True)
-    p.add_argument('--build-report',type=Path,required=True)
-    p.add_argument('--reference-image',type=Path,required=True)
-    p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args()
-    manifest=json.loads(a.source_manifest.read_text(encoding='utf-8'))
-    build=json.loads(a.build_report.read_text(encoding='utf-8'))
-    image=Disc(a.reference_image)
-    descriptor=image.read(image.base+0x10000,2048);image.close()
-    with a.reference_image.open('rb') as f:target_sha=hashlib.file_digest(f,'sha256').hexdigest()
-    patches=[]
-    a.output.parent.mkdir(parents=True,exist_ok=True)
-    with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED,9) as z:
-        z.writestr('descriptor.bin',descriptor)
-        for i,row in enumerate(build['files']):
-            old=(a.original/row['path']).read_bytes();new=(a.patched/row['path']).read_bytes()
-            assert hashlib.sha256(old).hexdigest()==row['original_sha256']
-            assert hashlib.sha256(new).hexdigest()==row['patched_sha256']
-            overlap=min(len(old),len(new));delta=bytearray(new)
-            for pos in range(overlap):delta[pos]^=old[pos]
-            packed=zlib.compress(bytes(delta),9)
-            decoded=bytearray(zlib.decompress(packed))
-            for pos in range(overlap):decoded[pos]^=old[pos]
-            assert bytes(decoded)==new
-            name=f'deltas/{i:02d}.xor.z';z.writestr(name,packed)
-            patches.append(dict(row,delta=name,delta_bytes=len(packed)))
-        data=dict(version='v0.8',source_files=manifest,patches=patches,
-                  target_size=a.reference_image.stat().st_size,target_sha256=target_sha,
-                  patch_format='zlib-compressed XOR, original required',
-                  game_images_included=False)
-        z.writestr('manifest.json',json.dumps(data,ensure_ascii=False,separators=(',',':')))
-    print(a.output,a.output.stat().st_size,'bytes;',len(patches),'round-trip verified deltas')
-
-if __name__=='__main__':main()
+import json,hashlib,zlib,zipfile,sys,shutil
+here=Path(__file__).resolve().parent
+root=here.parent
+import argparse
+args=argparse.ArgumentParser(description='Rebuild the v0.9 patch bundle from a private localization workspace')
+args.add_argument('--workspace',type=Path,required=True,help='Contains original/ and output/{subtitle-outline,v0.9}')
+args.add_argument('--output',type=Path,required=True)
+a=args.parse_args()
+root=a.workspace.resolve()
+a.output.parent.mkdir(exist_ok=True,parents=True)
+out=root/'output/v0.9'
+prev=root/'output/subtitle-outline'
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+old=read(prev/'build-report.json');new=read(out/'build-report.json')
+manifest=read(prev/'source-files-sha256.json')
+ref=read(out/'xiso-verification.json')
+apk=out/'Integrated-QA2/hakuX-Integrated-QA2-Spikeout-v0.9.apk'
+digest=lambda b:hashlib.sha256(b).hexdigest()
+with zipfile.ZipFile(a.output,'x',zipfile.ZIP_DEFLATED,9) as z:
+ with next(out.glob('*.iso')).open('rb') as f:
+  assert hashlib.file_digest(f,'sha256').hexdigest()==ref['sha256']
+  f.seek(65536);z.writestr('descriptor.bin',f.read(2048))
+ oldfiles={k['path']:k for k in old['files']}
+ assert oldfiles.keys()<=set(row['path'] for row in new['files'])
+ for i,row in enumerate(new['files']):
+  key=row['path']; b=(out/'patch_files'/key).read_bytes()
+  assert digest(b)==row['patched_sha256']
+  for ver,p in [('jp',root/'original'/key),('v08',prev/'patch_files'/key)]:
+   if ver=='v08' and key not in oldfiles:continue
+   a=p.read_bytes()
+   assert digest(a)==(row['original_sha256'] if ver=='jp' else oldfiles[key]['patched_sha256'])
+   delta=bytearray(b)
+   for j in range(min(len(b),len(a))):delta[j]^=a[j]
+   fn=f'deltas/{ver}-{i}.z'
+   z.writestr(fn,zlib.compress(delta,9))
+   if ver=='jp':row['delta']=fn
+   else:row['v08']=dict(delta=fn,original_size=len(a),original_sha256=digest(a))
+ data=dict(version='v0.9',source_files=manifest,patches=new['files'],target_sha256=ref['sha256'],target_size=ref['size'],v08_sha256='81d13c30379430e11d819f27441b63b2c9702247e2c3bd7096a69ab78a3cb7da',apk=apk.name,apk_sha256=digest(apk.read_bytes()))
+ z.writestr('manifest.json',json.dumps(data,separators=(',',':')))
+ z.write(apk,apk.name,compress_type=zipfile.ZIP_STORED)
+ for f in sorted((here.parent/'docs/patcher-licenses').glob('*OFL.txt')):z.write(f,f.name)
+ z.write(here.parent/'emulator/licenses/hakuX-GPL-3.0.txt','hakuX-COPYING.txt')
+print(data['target_sha256'],len(data['patches']),data['apk_sha256'])

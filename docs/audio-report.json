@@ -1,0 +1,746 @@
+{
+  "source_comparison": {
+    "media/movie/FI4_E000.sfd": {
+      "sha256": "8e3202773c0e01075b1828ceac4029b827020d858cbeb18aaa439cc0087ae4e4",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 3659196,
+          "dbfs": [
+            -20.08,
+            -20.13
+          ],
+          "max_abs": [
+            23959,
+            23286
+          ]
+        },
+        {
+          "samples": 3659196,
+          "dbfs": [
+            -43.34,
+            -42.17
+          ],
+          "max_abs": [
+            4043,
+            4064
+          ]
+        },
+        {
+          "samples": 3659196,
+          "dbfs": [
+            -17.92,
+            -36.58
+          ],
+          "max_abs": [
+            32014,
+            2653
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JA2_E000.sfd": {
+      "sha256": "e27df2af160eb0d61fedbbdf8fe153dcaafc3f3984ad6299039eeaadd0024ace",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 3605857,
+          "dbfs": [
+            -32.67,
+            -32.35
+          ],
+          "max_abs": [
+            31674,
+            32066
+          ]
+        },
+        {
+          "samples": 3605857,
+          "dbfs": [
+            -31.72,
+            -31.95
+          ],
+          "max_abs": [
+            28342,
+            26031
+          ]
+        },
+        {
+          "samples": 3605857,
+          "dbfs": [
+            -18.45,
+            -46.34
+          ],
+          "max_abs": [
+            30655,
+            8114
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR1_E000.sfd": {
+      "sha256": "8e06a6258125f08e53040c810af7081823a09384908c3c6039e6f1ce40b4d65a",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 3308796,
+          "dbfs": [
+            -29.26,
+            -28.4
+          ],
+          "max_abs": [
+            22900,
+            21238
+          ]
+        },
+        {
+          "samples": 3308796,
+          "dbfs": [
+            -30.49,
+            -29.83
+          ],
+          "max_abs": [
+            19960,
+            13225
+          ]
+        },
+        {
+          "samples": 3308796,
+          "dbfs": [
+            -18.09,
+            -270.31
+          ],
+          "max_abs": [
+            31853,
+            0
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR1_E002.sfd": {
+      "sha256": "8daa81b9e5f59df1c9710d188f1e7a168deba8b3ba62490bbbac4b2475abf99c",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 1948798,
+          "dbfs": [
+            -33.48,
+            -31.64
+          ],
+          "max_abs": [
+            6453,
+            9001
+          ]
+        },
+        {
+          "samples": 1948798,
+          "dbfs": [
+            -39.85,
+            -38.05
+          ],
+          "max_abs": [
+            3123,
+            4325
+          ]
+        },
+        {
+          "samples": 1948798,
+          "dbfs": [
+            -16.94,
+            -270.31
+          ],
+          "max_abs": [
+            29519,
+            0
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR2_E000.sfd": {
+      "sha256": "db43345d3069508c826c754e23a23554da86a9af275aabdce1838c95693e085a",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 3087996,
+          "dbfs": [
+            -21.0,
+            -21.56
+          ],
+          "max_abs": [
+            23930,
+            24204
+          ]
+        },
+        {
+          "samples": 3087996,
+          "dbfs": [
+            -36.67,
+            -36.76
+          ],
+          "max_abs": [
+            6231,
+            4939
+          ]
+        },
+        {
+          "samples": 3087996,
+          "dbfs": [
+            -17.38,
+            -38.15
+          ],
+          "max_abs": [
+            30797,
+            1373
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR2_E003.sfd": {
+      "sha256": "0c7c4e02ab222c407765a00521191f4417370e20547602a47ad319e53cba25d3",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 3816013,
+          "dbfs": [
+            -27.56,
+            -26.35
+          ],
+          "max_abs": [
+            27166,
+            30411
+          ]
+        },
+        {
+          "samples": 3816013,
+          "dbfs": [
+            -31.03,
+            -31.17
+          ],
+          "max_abs": [
+            29535,
+            28747
+          ]
+        },
+        {
+          "samples": 3816013,
+          "dbfs": [
+            -18.24,
+            -41.69
+          ],
+          "max_abs": [
+            30653,
+            12025
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR4_E000.sfd": {
+      "sha256": "c6bdb7cafd32635baa77d7538738a7173bb590b4ddd9abb7e4c6f7e9270bbe55",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 4718395,
+          "dbfs": [
+            -22.5,
+            -22.64
+          ],
+          "max_abs": [
+            31784,
+            32093
+          ]
+        },
+        {
+          "samples": 4718395,
+          "dbfs": [
+            -38.61,
+            -38.45
+          ],
+          "max_abs": [
+            8739,
+            6749
+          ]
+        },
+        {
+          "samples": 4718395,
+          "dbfs": [
+            -17.71,
+            -38.72
+          ],
+          "max_abs": [
+            32768,
+            9437
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR4_E003.sfd": {
+      "sha256": "36ba842dedd9fe5da97c44b855af58adc5f2cc4048376e0f9d50997d074599e2",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 7102110,
+          "dbfs": [
+            -28.19,
+            -27.6
+          ],
+          "max_abs": [
+            20116,
+            22491
+          ]
+        },
+        {
+          "samples": 7102110,
+          "dbfs": [
+            -33.15,
+            -32.72
+          ],
+          "max_abs": [
+            11705,
+            12744
+          ]
+        },
+        {
+          "samples": 7102110,
+          "dbfs": [
+            -19.34,
+            -53.07
+          ],
+          "max_abs": [
+            32767,
+            3659
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR5_E000.sfd": {
+      "sha256": "5ada38e684c4670c9728d45cef121f2b54025595653531f6f5c7675e4b9aa733",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 5289594,
+          "dbfs": [
+            -29.67,
+            -30.82
+          ],
+          "max_abs": [
+            30610,
+            25972
+          ]
+        },
+        {
+          "samples": 5289594,
+          "dbfs": [
+            -36.01,
+            -38.0
+          ],
+          "max_abs": [
+            13676,
+            15767
+          ]
+        },
+        {
+          "samples": 5289594,
+          "dbfs": [
+            -19.49,
+            -49.21
+          ],
+          "max_abs": [
+            30854,
+            7685
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR5_E003.sfd": {
+      "sha256": "5b6d08ac44247c1caa2e1d7b49c8875ffb32bf74c14db7c9b499432a729fc0b3",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 1382398,
+          "dbfs": [
+            -21.94,
+            -21.71
+          ],
+          "max_abs": [
+            28648,
+            29473
+          ]
+        },
+        {
+          "samples": 1382398,
+          "dbfs": [
+            -26.95,
+            -26.92
+          ],
+          "max_abs": [
+            14429,
+            14320
+          ]
+        },
+        {
+          "samples": 1382398,
+          "dbfs": [
+            -24.67,
+            -33.32
+          ],
+          "max_abs": [
+            29932,
+            9531
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/JR5_E004.sfd": {
+      "sha256": "96a4cd6aa52d180772fe812ab7a92ba5e7af4db757e5df60e5ddb54c212cfaaf",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 2895997,
+          "dbfs": [
+            -34.92,
+            -34.75
+          ],
+          "max_abs": [
+            24448,
+            24508
+          ]
+        },
+        {
+          "samples": 2895997,
+          "dbfs": [
+            -41.54,
+            -42.05
+          ],
+          "max_abs": [
+            3403,
+            3684
+          ]
+        },
+        {
+          "samples": 2895997,
+          "dbfs": [
+            -28.95,
+            -47.37
+          ],
+          "max_abs": [
+            29787,
+            11215
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/MI4_E000.sfd": {
+      "sha256": "5ffa1441ee115047445042070465523dbbac9ad1eb43233c04a8cfa09d8303b1",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 3235196,
+          "dbfs": [
+            -45.57,
+            -42.71
+          ],
+          "max_abs": [
+            8429,
+            8605
+          ]
+        },
+        {
+          "samples": 3235196,
+          "dbfs": [
+            -50.42,
+            -38.8
+          ],
+          "max_abs": [
+            4610,
+            20979
+          ]
+        },
+        {
+          "samples": 3235196,
+          "dbfs": [
+            -16.58,
+            -270.31
+          ],
+          "max_abs": [
+            31548,
+            0
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/OPENING.sfd": {
+      "sha256": "c45dd85c27a48c7661900b5d4b00495bea82f9a4f5dfb3b70da3a4703a8689b7",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 5182394,
+          "dbfs": [
+            -14.75,
+            -14.84
+          ],
+          "max_abs": [
+            24133,
+            23924
+          ]
+        },
+        {
+          "samples": 5182394,
+          "dbfs": [
+            -23.82,
+            -23.36
+          ],
+          "max_abs": [
+            24919,
+            25110
+          ]
+        },
+        {
+          "samples": 5182394,
+          "dbfs": [
+            -20.97,
+            -27.96
+          ],
+          "max_abs": [
+            32228,
+            18887
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/VO3_E000.sfd": {
+      "sha256": "3cf878f559d5d49c29b0398ba44b2ea94ab133652aa561404d0ef7f82e6d9845",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 4597779,
+          "dbfs": [
+            -18.94,
+            -19.23
+          ],
+          "max_abs": [
+            25387,
+            25684
+          ]
+        },
+        {
+          "samples": 4597779,
+          "dbfs": [
+            -24.73,
+            -25.85
+          ],
+          "max_abs": [
+            7815,
+            6813
+          ]
+        },
+        {
+          "samples": 4597779,
+          "dbfs": [
+            -17.61,
+            -37.32
+          ],
+          "max_abs": [
+            32677,
+            2911
+          ]
+        }
+      ],
+      "v09_identical": true
+    },
+    "media/movie/VO3_E002.sfd": {
+      "sha256": "258f73fcdf3006f114ef046cb5c34045f7c5f2fdd9abba9c825f0b59129889c3",
+      "v08_identical": true,
+      "pairs": [
+        {
+          "samples": 2935997,
+          "dbfs": [
+            -17.76,
+            -17.98
+          ],
+          "max_abs": [
+            20963,
+            20809
+          ]
+        },
+        {
+          "samples": 2935997,
+          "dbfs": [
+            -24.9,
+            -26.04
+          ],
+          "max_abs": [
+            7926,
+            7166
+          ]
+        },
+        {
+          "samples": 2935997,
+          "dbfs": [
+            -18.69,
+            -34.73
+          ],
+          "max_abs": [
+            31797,
+            3121
+          ]
+        }
+      ],
+      "v09_identical": true
+    }
+  },
+  "device": "Retroid Pocket Nova / Adreno 740",
+  "measurement": "Android hakuX VP stereo PCM before apu_out_push, 48 kHz. Fit to 6 ADX channels. No microphone or earphones involved.",
+  "test_order": [
+    "JP / v0.8 core",
+    "KO v0.8 / v0.8 core",
+    "KO v0.8 / audio fix",
+    "KO v0.9 / final core with PCM probe"
+  ],
+  "measurements": [
+    {
+      "test": "japan",
+      "source": "OPENING",
+      "from_sec": 37,
+      "to_sec": 45,
+      "offsets": [
+        2564288,
+        2564384,
+        2564448
+      ],
+      "gain_FL_FR_SL_SR_FC_LFE": [
+        [
+          0.82385,
+          0.00097,
+          0.21267,
+          0.66845,
+          0.80974,
+          0.00384
+        ],
+        [
+          0.00088,
+          0.82738,
+          -0.05,
+          0.9599,
+          0.00018,
+          0.8345
+        ]
+      ],
+      "fit_snr_db": [
+        36.13,
+        35.47
+      ]
+    },
+    {
+      "test": "baseline",
+      "source": "OPENING",
+      "from_sec": 37,
+      "to_sec": 45,
+      "offsets": [
+        2563776,
+        2563840,
+        2563840
+      ],
+      "gain_FL_FR_SL_SR_FC_LFE": [
+        [
+          0.82345,
+          0.00022,
+          0.13476,
+          0.74366,
+          0.80961,
+          0.00956
+        ],
+        [
+          0.00128,
+          0.82806,
+          -0.06877,
+          0.97754,
+          0.00014,
+          0.83882
+        ]
+      ],
+      "fit_snr_db": [
+        36.38,
+        35.47
+      ]
+    },
+    {
+      "test": "fixed",
+      "source": "OPENING",
+      "from_sec": 37,
+      "to_sec": 45,
+      "offsets": [
+        2563680,
+        2563808,
+        2563936
+      ],
+      "gain_FL_FR_SL_SR_FC_LFE": [
+        [
+          0.82369,
+          0.00109,
+          0.17787,
+          0.7008,
+          0.57275,
+          0.2948
+        ],
+        [
+          0.00073,
+          0.82697,
+          0.0197,
+          0.89411,
+          0.57261,
+          0.29582
+        ]
+      ],
+      "fit_snr_db": [
+        35.98,
+        36.08
+      ]
+    },
+    {
+      "test": "newopening",
+      "source": "OPENING",
+      "from_sec": 37,
+      "to_sec": 45,
+      "offsets": [
+        2563712,
+        2563808,
+        2563872
+      ],
+      "gain_FL_FR_SL_SR_FC_LFE": [
+        [
+          0.82384,
+          0.00115,
+          0.20419,
+          0.67626,
+          0.57257,
+          0.29746
+        ],
+        [
+          0.00088,
+          0.82705,
+          -0.03054,
+          0.94188,
+          0.57274,
+          0.29762
+        ]
+      ],
+      "fit_snr_db": [
+        35.95,
+        36.14
+      ]
+    }
+  ]
+}

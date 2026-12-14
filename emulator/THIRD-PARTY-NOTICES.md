@@ -8,6 +8,9 @@ hakuX is GPL-3.0-or-later. Its source distribution contains the original
 the xemu-derived APU, FEX and the linked native libraries. Complete modified
 corresponding source is attached to the same release as the APK.
 
+## Turnip in the legacy v0.8 package only
+
+The v0.9 Integrated QA2 release uses the driver configured by the user.
 The included Mesa Turnip binary was compiled and distributed by KIMCHI:
 https://github.com/K11MCH1/AdrenoToolsDrivers/releases/tag/v26.0.0-rc08
 

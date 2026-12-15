@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "exe_sha256": "ed70cc1692df99964dce6e91d06bcffb375f0266a87e550161dd1de4b3184a3b",
-  "apk_extracted_sha256": "dbb8c4066f8db8dd88ffb493caf0568d854f24218a8220e741c88247aaf567a2",
+  "exe_sha256": "7be6e4a157afd4fd5f446e80ff245146ca49967ade0f7eecefbe6ed8b724b20b",
+  "apk_extracted_sha256": "2eb3a23db61df7eda73d991a3dc5581c5703041fac941ae721c6f23e4aaa9b52",
   "checks": [
     {
       "version": "v0.9",

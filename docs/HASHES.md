@@ -1,10 +1,12 @@
 # 스파이크아웃 v0.9 SHA-256
 
+[통합 QA2 코드 13 체크섬](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/Spikeout-v0.9-code13-SHA256SUMS.txt) · 이전 에뮬레이터 파일은 보관용입니다.
+
 | 파일 | 크기(바이트) | SHA-256 |
 | --- | ---: | --- |
-| [Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2.exe](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2.exe) | 17,677,599 | `ed70cc1692df99964dce6e91d06bcffb375f0266a87e550161dd1de4b3184a3b` |
-| [hakuX-Integrated-QA2-Spikeout-v0.9.apk](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-v0.9.apk) | 7,039,355 | `dbb8c4066f8db8dd88ffb493caf0568d854f24218a8220e741c88247aaf567a2` |
-| [hakuX-Integrated-QA2-Spikeout-source-v0.9.zip](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-source-v0.9.zip) | 44,163,368 | `88e3b97901fdd953ddded09d94a134f12b5b893e5a7723901949fef6d7dc3e55` |
+| [Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2-code13.exe](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2-code13.exe) | 17,666,831 | `7be6e4a157afd4fd5f446e80ff245146ca49967ade0f7eecefbe6ed8b724b20b` |
+| [hakuX-Integrated-QA2-code13.apk](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13.apk) | 7,043,451 | `2eb3a23db61df7eda73d991a3dc5581c5703041fac941ae721c6f23e4aaa9b52` |
+| [hakuX-Integrated-QA2-code13-source.zip](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13-source.zip) | 44,166,844 | `dd791d0cfb473532474cc9c1b635a6b975ee20bec9a3fba9d3bad420c6a74371` |
 
 | 게임 이미지 | SHA-256 |
 | --- | --- |

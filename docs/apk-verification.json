@@ -1,16 +1,38 @@
 {
   "passed": true,
   "package": "com.rfandango.haku_x.integratedqa",
-  "version": "1.3.0-integrated-qa2-spike09",
-  "version_code": 12,
-  "apk_sha256": "dbb8c4066f8db8dd88ffb493caf0568d854f24218a8220e741c88247aaf567a2",
-  "source_sha256": "88e3b97901fdd953ddded09d94a134f12b5b893e5a7723901949fef6d7dc3e55",
+  "version": "1.3.0-integrated-qa2-savefix",
+  "version_code": 13,
+  "apk_sha256": "2eb3a23db61df7eda73d991a3dc5581c5703041fac941ae721c6f23e4aaa9b52",
+  "source_sha256": "dd791d0cfb473532474cc9c1b635a6b975ee20bec9a3fba9d3bad420c6a74371",
   "signature_v3": true,
   "cert_sha256": "482949740b23954cc0a2ff13f4aaffa02d7fbaa1ca6c7f85844ef5b603a08afb",
   "installed_sha256_match": true,
   "driver_bundled": false,
   "driver_tested": "Turnip Gen8 V38",
   "abi": "arm64-v8a",
-  "baseline": "Integrated QA2 RentHero code 11",
-  "core_sha256": "b90d7a77c53ff1a56f59fd6f570715e9b162bc4dca78f05133fc861c3f4f0cf8"
+  "baseline": "Integrated QA2 Spikeout code 12",
+  "core_sha256": "e17d1a5dc5329e6cb235cfff6bd34cded9565c2071d5a05369db6b93621e6611",
+  "test_game": "Spikeout Battle Street v0.9",
+  "savestate_test": {
+    "device": "Nova",
+    "first_save_ms": 4736,
+    "login_menu_ms": [
+      288,
+      266
+    ],
+    "signed_out_select_ms": [
+      303,
+      265
+    ],
+    "training_combat_ms": [
+      365,
+      306
+    ],
+    "units": [
+      "save_ms",
+      "load_ms"
+    ],
+    "online_session_restore_tested": false
+  }
 }

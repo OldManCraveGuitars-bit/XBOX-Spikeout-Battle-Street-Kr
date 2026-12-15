@@ -6,3 +6,4 @@
 # Preserve unified diff context and verbatim upstream license text.
 emulator/qa2-spike.patch -whitespace
 docs/patcher-licenses/*OFL.txt -whitespace
+emulator/qa2-code13.patch -whitespace

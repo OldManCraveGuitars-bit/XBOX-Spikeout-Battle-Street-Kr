@@ -1,0 +1,125 @@
+--- a/hakuX-1.3.0/native/kernel/io.c
++++ b/hakuX-1.3.0/native/kernel/io.c
+@@ -2724,12 +2724,42 @@
+ #include "native/state/def.h"
+ #include "native/state/sections.h"
+ 
+-const char *nc_io_state_drain(NcKernel *k, uint64_t timeout_ns)
++/* Spikeout keeps Xbox Live local cache handles open after writing.
++ * "wrote" is set until close, not just for the duration of a write.
++ * Here the guest CPU and devices are paused. Only allow exact LocalCacheNN
++ * files in E:\CACHE, with a stable path and a successful sync. Continue
++ * checking every other handle (in particular actual UDATA/TDATA saves). */
++static bool spikeout_cache_synced(uint32_t title_id, const NcFile *nf)
++{
++    static const char prefix[] = "\\Device\\Harddisk0\\Partition1\\CACHE\\LocalCache";
++    if (title_id != 0x53450029u || nf->is_dir || nf->fd < 0 || nf->del ||
++        nf->old_path[0] || strncasecmp(nf->path, prefix, sizeof(prefix) - 1)) {
++        return false;
++    }
++    const char *suffix = nf->path + sizeof(prefix) - 1;
++    if (suffix[0] < '0' || suffix[0] > '9' || suffix[1] < '0' || suffix[1] > '9' ||
++        strcasecmp(suffix + 2, ".bin")) {
++        return false;
++    }
++    struct stat fdst, named;
++    if (fstat(nf->fd, &fdst) || !S_ISREG(fdst.st_mode) || fdst.st_size <= 0 ||
++        (fdst.st_size % 512) != 0 || stat(nf->host, &named) ||
++        fdst.st_dev != named.st_dev || fdst.st_ino != named.st_ino || fsync(nf->fd) != 0) {
++        return false;
++    }
++    return true;
++}
++
++const char *nc_io_state_drain(NcKernel *k, uint64_t timeout_ns, uint32_t title_id)
+ {
+     /* the game's own save on E: half written: not a state to come back to */
+     for (unsigned i = 0; i < MAX_FILES; i++) {
+         const NcFile *nf = &g_files[i];
+         if (nf->used && nf->kind == F_HOST && nf->partition == 1 && nf->wrote) {
++            if (spikeout_cache_synced(title_id, nf)) {
++                nc_log("hakuX-native-state", "Spikeout: synced local cache %s", nf->path);
++                continue;
++            }
+             nc_log("hakuX-native-state", "%s is being written", nf->path);
+             return "the game is writing its save; try again in a moment";
+         }
+--- a/hakuX-1.3.0/native/kernel/kernel.h
++++ b/hakuX-1.3.0/native/kernel/kernel.h
+@@ -526,7 +526,7 @@
+ void nc_intr_isr_line_set(uint8_t line);
+ /* io.c: before a save, paused: the disc reads in flight complete (NULL), or
+  * why the state can't be taken now. */
+-const char *nc_io_state_drain(NcKernel *k, uint64_t timeout_ns);
++const char *nc_io_state_drain(NcKernel *k, uint64_t timeout_ns, uint32_t title_id);
+ /* io.c: the cache partitions (3-5, bit n) the title uses: its utility
+  * drive's and any it has a file open on. */
+ unsigned nc_io_cache_partitions(void);
+--- a/hakuX-1.3.0/native/state/save.c
++++ b/hakuX-1.3.0/native/state/save.c
+@@ -159,7 +159,7 @@
+         snprintf(g_req.why, sizeof(g_req.why), "the %s device did not stop", who ? who : "?");
+         return g_req.why;
+     }
+-    const char *err = nc_io_state_drain(k, 2000000000ull);
++    const char *err = nc_io_state_drain(k, 2000000000ull, g_core->xbe.info.title_id);
+     if (err) {
+         return err;
+     }
+--- a/hakuX-1.3.0/native/state/cache.c
++++ b/hakuX-1.3.0/native/state/cache.c
+@@ -796,6 +796,11 @@
+     return !r->fail;
+ }
+ 
++static int compare_blob_name(const void *a, const void *b)
++{
++    return memcmp(a, b, 32);
++}
++
+ void nc_cache_gc(const char *state_path)
+ {
+     char dir[600];
+@@ -823,6 +828,20 @@
+     }
+     char bdir[700];
+     snprintf(bdir, sizeof(bdir), "%s/blobs", dir);
++    /* Convert each reference once. With thousands of cache entries, formatting
++     * the hash again for every file/reference pair stalled a paused game. */
++    char (*names)[33] = NULL;
++    if (ok && refs.n) {
++        names = calloc(refs.n, sizeof(*names));
++        if (!names) {
++            free(refs.h);
++            return;                         /* no cleanup without a complete index */
++        }
++        for (unsigned i = 0; i < refs.n; ++i) {
++            hex(refs.h[i], names[i]);
++        }
++        qsort(names, refs.n, sizeof(*names), compare_blob_name);
++    }
+     DIR *b = ok ? opendir(bdir) : NULL;
+     unsigned removed = 0;
+     uint64_t freed = 0;
+@@ -831,12 +850,7 @@
+         if (len != 32 && (len != 35 || strcmp(de->d_name + 32, ".gz"))) {
+             continue;                       /* <hash>, <hash>.gz only */
+         }
+-        bool used = false;
+-        for (unsigned i = 0; i < refs.n && !used; i++) {
+-            char x[33];
+-            hex(refs.h[i], x);
+-            used = !memcmp(x, de->d_name, 32);
+-        }
++        const bool used = names && bsearch(de->d_name, names, refs.n, sizeof(*names), compare_blob_name);
+         if (!used) {
+             char p[800];
+             snprintf(p, sizeof(p), "%s/%s", bdir, de->d_name);
+@@ -848,6 +862,7 @@
+     if (b) {
+         closedir(b);
+     }
++    free(names);
+     free(refs.h);
+     if (removed) {
+         nc_log("hakuX-native-state", "cache: %u copies no state uses removed (%.1f MiB)", removed, freed / 1048576.0);

@@ -2,11 +2,21 @@
 
 # 스파이크아웃 배틀 스트리트 한국어 패치 v0.9
 
-**[Windows 한글 패처 EXE](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2.exe) · [Android 통합 QA2 APK](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-v0.9.apk) · [전체 다운로드](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/tag/v0.9)**
+**[Windows 한글 패처 EXE · 코드 13 포함](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2-code13.exe) · [Android 통합 QA2 코드 13 APK](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13.apk) · [전체 다운로드](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/tag/v0.9)**
 
 일본판 원본 ISO·XISO와 기존 **v0.8 한글 XISO**를 지원합니다. v0.9 게임 파일을 이미 쓰고 있다면 통합 QA2 앱만 업데이트하세요.
 
 > **정상 플레이를 확인한 환경은 첨부한 Android용 hakuX 개조판입니다.** PC 에뮬레이터에서는 정상 플레이를 확인하지 못했습니다. 일부 배경 조명에 미세한 깨짐이 보일 수 있으며 기기에 따라 별도 그래픽 드라이버가 필요할 수 있습니다.
+
+## Android 통합 QA2 코드 13 · 2026-12-16
+
+중간 저장 후 캐시를 정리하는 시간을 줄였습니다. 스파이크아웃에서는 로그아웃해도 열려 있는 Xbox Live 캐시 파일 때문에 중간 저장이 막히던 문제도 고쳤습니다. 실제 게임 세이브를 기록 중일 때는 계속 중간 저장을 차단합니다.
+
+게임 중 **뒤로 가기 → Save state → 빈 슬롯**으로 저장하고 **Load state**에서 같은 슬롯을 불러오세요. 첫 저장은 캐시 복사에 몇 초 걸릴 수 있습니다. 저장이 끝날 때까지 앱을 종료하지 마세요.
+
+노바에서 Xbox Live 로그인 상태와 로그아웃 상태, 트레이닝 대전 중에 각각 저장과 불러오기를 확인했습니다. 온라인 대전 연결까지 복원되는지는 확인하지 않았습니다.
+
+기존 QA2를 삭제하지 말고 업데이트하세요. 새 패처에는 같은 APK가 들어 있습니다. 릴리스에서 `code13`이 붙은 파일을 선택하세요. [코드 13 배포 파일 SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/Spikeout-v0.9-code13-SHA256SUMS.txt) · [대응 소스](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13-source.zip)
 
 ## v0.9 변경점
 
@@ -23,8 +33,8 @@
 
 ## 설치 순서
 
-1. Windows에서 `Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2.exe`를 실행합니다. 패치할 원본 또는 v0.8 파일과 새 저장 위치를 선택하고 **한국어 패치 시작**을 누릅니다. 약 1.3GB의 여유 공간이 필요합니다.
-2. Android 기기에 `hakuX-Integrated-QA2-Spikeout-v0.9.apk`를 설치합니다. EXE의 **통합 QA2 APK 저장** 버튼으로 추출해도 같은 파일입니다.
+1. Windows에서 `Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2-code13.exe`를 실행합니다. 패치할 원본 또는 v0.8 파일과 새 저장 위치를 선택하고 **한국어 패치 시작**을 누릅니다. 약 1.3GB의 여유 공간이 필요합니다.
+2. Android 기기에 `hakuX-Integrated-QA2-code13.apk`를 설치합니다. EXE의 **통합 QA2 코드 13 APK 저장** 버튼으로 추출해도 같은 파일입니다.
 3. `Spikeout-Battle-Street-KO-0.9.xiso.iso`를 게임 폴더에 넣고 **hakuX Integrated QA2**에서 게임 목록을 갱신합니다. 동일한 게임의 다른 버전이 있으면 목록에 하나만 보일 수 있습니다. 한글 타이틀 로고로 확인하세요.
 4. 기존 게임 내 저장을 불러오려면 게임을 새로 부팅한 뒤 플레이어를 선택합니다. 일본어 슬롯을 자동 선택하며, 검증에 사용한 콘솔 언어는 `日本語`입니다.
 
@@ -49,7 +59,7 @@ ARM64 Android 9 이상과 Vulkan 지원 GPU가 필요합니다. Android 13, Adre
 | v0.8 한글 XISO | `81d13c30379430e11d819f27441b63b2c9702247e2c3bd7096a69ab78a3cb7da` |
 | **v0.9 한글 XISO** | `a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d` |
 
-[배포 파일 SHA-256](docs/HASHES.md) · [에뮬레이터와 음성 측정](docs/EMULATOR.md) · [QA2 대응 소스 및 라이선스](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-Spikeout-source-v0.9.zip) · [패처 검증](docs/patcher-verification.json)
+[배포 파일 SHA-256](docs/HASHES.md) · [에뮬레이터와 음성 측정](docs/EMULATOR.md) · [QA2 대응 소스 및 라이선스](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13-source.zip) · [패처 검증](docs/patcher-verification.json)
 
 ## 다시 빌드하기
 
@@ -60,4 +70,4 @@ python -m pip install -r requirements-build.txt
 .\tools\build_patcher.ps1
 ```
 
-에뮬레이터 빌드는 [빌드 안내](emulator/BUILD.md)와 소스 ZIP의 `BUILD-Spikeout.txt`를 참조하세요. 게임 패처는 [저장소 라이선스](LICENSE)를 따릅니다. [CPython](docs/patcher-licenses/CPython.txt), [Noto Sans KR](docs/patcher-licenses/NotoSansKR-OFL.txt), [Black Han Sans](docs/patcher-licenses/BlackHanSans-OFL.txt)와 hakuX의 라이선스를 별도로 제공합니다.
+에뮬레이터 빌드는 [빌드 안내](emulator/BUILD.md)와 소스 ZIP의 `BUILD-code13.txt`와 `BUILD-Spikeout.txt`를 참조하세요. 게임 패처는 [저장소 라이선스](LICENSE)를 따릅니다. [CPython](docs/patcher-licenses/CPython.txt), [Noto Sans KR](docs/patcher-licenses/NotoSansKR-OFL.txt), [Black Han Sans](docs/patcher-licenses/BlackHanSans-OFL.txt)와 hakuX의 라이선스를 별도로 제공합니다.

@@ -15,7 +15,7 @@ read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 old=read(prev/'build-report.json');new=read(out/'build-report.json')
 manifest=read(prev/'source-files-sha256.json')
 ref=read(out/'xiso-verification.json')
-apk=out/'Integrated-QA2/hakuX-Integrated-QA2-Spikeout-v0.9.apk'
+apk=out/'Integrated-QA2/code13/hakuX-Integrated-QA2-code13.apk'
 digest=lambda b:hashlib.sha256(b).hexdigest()
 with zipfile.ZipFile(a.output,'x',zipfile.ZIP_DEFLATED,9) as z:
  with next(out.glob('*.iso')).open('rb') as f:

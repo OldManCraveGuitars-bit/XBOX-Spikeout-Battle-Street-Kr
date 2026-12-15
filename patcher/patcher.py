@@ -26,7 +26,7 @@ def extract_apk(path):
 def gui():
     import tkinter as tk
     from tkinter import ttk,filedialog,messagebox
-    root=tk.Tk();root.title('Spikeout Battle Street 한국어 패처 v0.9 · Integrated QA2')
+    root=tk.Tk();root.title('Spikeout Battle Street 한국어 패처 v0.9 · Integrated QA2 코드 13')
     root.geometry('750x585');root.minsize(708,545)
     style=ttk.Style(root);style.theme_use('vista' if 'vista' in style.theme_names() else 'clam')
     style.configure('TLabel',font=('맑은 고딕',10));style.configure('TButton',font=('맑은 고딕',10))
@@ -50,7 +50,7 @@ def gui():
         entry=ttk.Entry(row,textvariable=var);entry.pack(side='left',fill='x',expand=True)
         button=ttk.Button(row,text='찾아보기',command=command);button.pack(side='left',padx=(8,0))
         inputs.extend((entry,button))
-    ttk.Label(outer,text='한글 타이틀 · 가는 메뉴 제목과 검은 테두리 · 캐릭터 이름 61종\n동영상 음성 수정 포함 · 기존 hakuX Integrated QA2를 삭제하지 말고 업데이트하세요.',wraplength=680).pack(anchor='w',pady=(0,12))
+    ttk.Label(outer,text='한글 타이틀 · 가는 메뉴 제목과 검은 테두리 · 캐릭터 이름 61종\n빠른 저장·동영상 음성 수정 · 기존 hakuX Integrated QA2를 삭제하지 말고 업데이트하세요.',wraplength=680).pack(anchor='w',pady=(0,12))
     progress=ttk.Progressbar(outer,maximum=100);progress.pack(fill='x')
     ttk.Label(outer,textvariable=status,wraplength=680).pack(anchor='w',pady=(8,8))
     log=tk.Text(outer,height=4,font=('Consolas',9),wrap='word',state='disabled')
@@ -97,14 +97,14 @@ def gui():
     buttons=ttk.Frame(outer);buttons.pack(fill='x',pady=(14,0))
     def save_apk():
         name=filedialog.asksaveasfilename(title='hakuX Integrated QA2 APK 저장',defaultextension='.apk',
-            initialfile='hakuX-Integrated-QA2-Spikeout-v0.9.apk',filetypes=[('Android APK','*.apk')])
+            initialfile='hakuX-Integrated-QA2-code13.apk',filetypes=[('Android APK','*.apk')])
         if not name:return
         try:
             result=extract_apk(name)
             append(name);append('SHA-256  '+result['sha256'])
             status.set('APK를 저장했습니다. 기존 QA2를 업데이트한 뒤 hakuX Integrated QA2로 실행하세요.')
         except Exception as e:messagebox.showerror('APK 저장 오류',str(e))
-    apk_button=ttk.Button(buttons,text='통합 QA2 APK 저장',command=save_apk)
+    apk_button=ttk.Button(buttons,text='통합 QA2 코드 13 APK 저장',command=save_apk)
     apk_button.pack(side='left')
     inputs.append(apk_button)
     cancel_button=ttk.Button(buttons,text='취소',command=cancel.set,state='disabled');cancel_button.pack(side='right')

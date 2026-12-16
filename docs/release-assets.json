@@ -1,6 +1,11 @@
 {
-  "version": "v0.9",
+  "version": "v1.0",
   "assets": [
+    {
+      "name": "Spikeout-Battle-Street-Kr-Patcher-v1.0.exe",
+      "size": 18041980,
+      "sha256": "2aa9cd6a6e1f0777644788950c69ab356b365a5272a60d3c295fb137a2238efe"
+    },
     {
       "name": "hakuX-Integrated-QA2-code13.apk",
       "size": 7043451,
@@ -17,21 +22,16 @@
       "sha256": "4192933a3fca6a646abcbf7e2c928c8d317597c35b08154dfe5b6583f490bed6"
     },
     {
-      "name": "Spikeout-Battle-Street-Kr-Patcher-v0.9-QA2-code13.exe",
-      "size": 17666831,
-      "sha256": "7be6e4a157afd4fd5f446e80ff245146ca49967ade0f7eecefbe6ed8b724b20b"
+      "name": "README-v1.0-KO.txt",
+      "size": 2132,
+      "sha256": "1d3205eefdb47adca5f20c62c7e7fdffd128401421b7b5dee144fac2bde91f01"
     },
     {
-      "name": "README-v0.9-code13-KO.txt",
-      "size": 1447,
-      "sha256": "4607c644726b741e3247b29598c26db82b9ca930bcfc390e244b3316f359df6a"
-    },
-    {
-      "name": "Spikeout-v0.9-code13-SHA256SUMS.txt",
-      "size": 524,
-      "sha256": "0e7e56628c7ccc4d8e75d3334509e88dabbb60bf15bb67c7ffd863b5f5ea5a4f"
+      "name": "SHA256SUMS.txt",
+      "size": 506,
+      "sha256": "bf7e614647e6d8336c3f375e7008dc840a1b858e9a6525e99b0c875e4f610337"
     }
   ],
-  "patch_data_sha256": "a27f4aeb2d722357b554190055d3772b41113056092f94d4927e9d004adf4504",
+  "patch_data_sha256": "7903b888506e58cfccffac31cf2ea432ace7b33254e455ff234272749d36754c",
   "source_rom_included": false
 }

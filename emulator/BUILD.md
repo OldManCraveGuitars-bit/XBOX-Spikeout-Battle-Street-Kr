@@ -1,6 +1,6 @@
-# Integrated QA2 code 13 for Spikeout v0.9
+# Integrated QA2 code 13 for Spikeout v1.0
 
-Download the [corresponding source archive](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13-source.zip) and follow `BUILD-code13.txt` and `BUILD-Spikeout.txt` in its root. It includes the modified core, build scripts, prior integrated fixes, dependencies and licenses. [qa2-spike.patch](qa2-spike.patch) records the five native files changed between code 11 and code 12. [qa2-code13.patch](qa2-code13.patch) adds the four-file save and cache fix on top of code 12. The changes are already applied in the ZIP.
+Download the [corresponding source archive](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v1.0/hakuX-Integrated-QA2-code13-source.zip) and follow `BUILD-code13.txt` and `BUILD-Spikeout.txt` in its root. It includes the modified core, build scripts, prior integrated fixes, dependencies and licenses. [qa2-spike.patch](qa2-spike.patch) records the five native files changed between code 11 and code 12. [qa2-code13.patch](qa2-code13.patch) adds the four-file save and cache fix on top of code 12. The changes are already applied in the ZIP.
 
 Use the [code 11 base APK](https://github.com/OldManCraveGuitars-bit/XBOX-Rent-A-Hero-No1-Kr/releases/download/v1.1/hakuX-Integrated-QA2-RentHero-20261202.apk) to supply the unchanged Android frontend. Its SHA-256 is `b58d5ad610e5395832014ea79c29ad150ef230343156a2f96fa1557f61a69c09`. Provide your own keystore. A local build signed with another key cannot update an installed release in place.
 

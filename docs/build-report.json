@@ -1,5 +1,5 @@
 {
-  "version": "v0.9",
+  "version": "v1.0",
   "translated_messages": 1108,
   "unchanged_non_japanese_messages": 135,
   "executable_strings": 29,
@@ -7,31 +7,31 @@
   "fonts": [
     {
       "file": "media/fonts/FOTsuraProDB14a4.BMF",
-      "glyphs": 1722,
-      "hangul": 608,
-      "bytes": 128614
+      "glyphs": 1731,
+      "hangul": 617,
+      "bytes": 129279
     },
     {
       "file": "media/fonts/FOTsuraProDB18a4.BMF",
-      "glyphs": 1722,
-      "hangul": 608,
-      "bytes": 171164
+      "glyphs": 1731,
+      "hangul": 617,
+      "bytes": 172084
     }
   ],
   "files": [
     {
       "path": "media/fonts/FOTsuraProDB14a4.BMF",
       "original_size": 78720,
-      "patched_size": 128614,
+      "patched_size": 129279,
       "original_sha256": "d6cdbd767762ad545c7253e0797ae06e02ad888bfd2c73d51b7db0983dc18252",
-      "patched_sha256": "fcf0e3c9401ec78c3772d8c7091883539864721cb5b10ecd47a697a3639006ae"
+      "patched_sha256": "5fbf41c4eb182cfb16e35c250585721e9153d5c1afe0667d3959d6e48d6067aa"
     },
     {
       "path": "media/fonts/FOTsuraProDB18a4.BMF",
       "original_size": 104932,
-      "patched_size": 171164,
+      "patched_size": 172084,
       "original_sha256": "9424bc66f03af2682215eea3fe06771ae37ab6fcc8c52b3d8c679995c767fc95",
-      "patched_sha256": "99d66dd447baedbc6082c1c9e7b05af91b3016369e56d1f2232e90f58029f459"
+      "patched_sha256": "56fa4e8e5e91033fc70eb231405a01e230660314482af24fbf620e5af34ba371"
     },
     {
       "path": "media/fonts/arialB14.BMF",
@@ -45,70 +45,70 @@
       "original_size": 2070,
       "patched_size": 2092,
       "original_sha256": "60b5a870a3455a28663fb31ded2b0a323b1d8c245f94076f72d73156a5fcb30a",
-      "patched_sha256": "b80fa4ad53904d27b71990cbbb8d977851c0dca5e9315bc9e186703da2504607"
+      "patched_sha256": "93f9889a4f8c38eb11d9de47b36df7bc3723ac706ac23ddfddcc9a88953652f1"
     },
     {
       "path": "media/locale/JP/JA2_000.msg",
       "original_size": 2390,
-      "patched_size": 2442,
+      "patched_size": 2492,
       "original_sha256": "531959a1e0a73cbceb68ff52766719806a5dd959eb0f0036405407e6df0ddcd0",
-      "patched_sha256": "fb2328f1fd31974f61d1102419540fe98c574aba9ebe888cda00756e3a1c364f"
+      "patched_sha256": "9c68d7c2aa81a36f8f616f61e8d5aae582a606d4579b0beafe3d1a0ebf16faa6"
     },
     {
       "path": "media/locale/JP/JR1_000.msg",
       "original_size": 3240,
-      "patched_size": 3156,
+      "patched_size": 3190,
       "original_sha256": "6996fe1613f04b4ac11c04c0b9d4b4aa1b29c4a70bc0de1af55257fbc1e110f7",
-      "patched_sha256": "aeebdcb1a8a101764bac388f85e9b9f34a6c1a7f4da86e1f430a4c53377ae06c"
+      "patched_sha256": "3be1ef82a3f0ac219af4f9b22b76b091f2b02864771b0e3f81cb4a8afc3c3c0b"
     },
     {
       "path": "media/locale/JP/JR2_000.msg",
       "original_size": 4342,
-      "patched_size": 4388,
+      "patched_size": 4392,
       "original_sha256": "9da867a79f6c86beba1c5a75b6cf2409ef8dc4a569ac03c6be9462d2514be9a3",
-      "patched_sha256": "42389989fc1c71c7b0df59f9e55ecdbf2ddb2541f41e05aa52067b505454f483"
+      "patched_sha256": "d05978002eaf4ce0e97aed6ff784cb955bb9c2d64637c93584de02327a639dd6"
     },
     {
       "path": "media/locale/JP/JR4_000.msg",
       "original_size": 6002,
-      "patched_size": 6034,
+      "patched_size": 6002,
       "original_sha256": "b6f800cf6136ee8feeb18c62e48b352224da38ca5aa2ae3ef85aa47cf177f5fa",
-      "patched_sha256": "6c3d63dc416fe2e791922b2dc5638838b83d6265c0aa596021eef90c19c047a9"
+      "patched_sha256": "901d14c0cc54297b4d33b7df1af803406b3ed99de8b8f4a3ec6713752b1194dc"
     },
     {
       "path": "media/locale/JP/JR5_000.msg",
       "original_size": 5138,
-      "patched_size": 5014,
+      "patched_size": 5082,
       "original_sha256": "e20f9bff32be7c2452724a2c9f9067f8c6a415d8d31b6c4f3bd87907704ac5c8",
-      "patched_sha256": "27070686db8befcb209459ecb61879ce32934ce75fc41673a253774528efa616"
+      "patched_sha256": "3f0e639a23094c169809ee5d41a196a686e870984a51b879df3369ce1cdf0cd7"
     },
     {
       "path": "media/locale/JP/MI4_000.msg",
       "original_size": 2516,
-      "patched_size": 2452,
+      "patched_size": 2484,
       "original_sha256": "bed4eb2734fa9eca9991b89c444aec9ecf8a4dd4c157fc63be998036df9310d5",
-      "patched_sha256": "2070338a2b2ed1bbd7c239884b17d744437da8e21da2ea265948fe42df22728a"
+      "patched_sha256": "59e0c381924049147eb1847a702374df3c5d8e5ddd3bab236f825d08491e8a10"
     },
     {
       "path": "media/locale/JP/OPENING.msg",
       "original_size": 654,
-      "patched_size": 654,
+      "patched_size": 672,
       "original_sha256": "b91e4272a1a8f39d2dc44d7e2bdc4b2fb0f7deb896bd6635f6d380050858ccdb",
-      "patched_sha256": "db4dfe28f4bd8d3f051407c8b688163c182d081b0ff899deeb4202d5b67a1403"
+      "patched_sha256": "861e12169fccfd98d7de24be5f1e8f3c08c3ded816390d9e8dc6f794c210a1c5"
     },
     {
       "path": "media/locale/JP/SYSTEM.msg",
       "original_size": 38845,
-      "patched_size": 38079,
+      "patched_size": 38051,
       "original_sha256": "833e231f12f22a5734b4a3e9e07db51b1a27f3056f7c791ef3bcf006967343b2",
-      "patched_sha256": "d7ce4e1713a772db0e6c6ebec9258749e0bfcbe9d2db2f549eb7e8b704c022c8"
+      "patched_sha256": "f2cbefff9eb48a44254991587f290b8b04e58640225dee811db350316db63225"
     },
     {
       "path": "media/locale/JP/VO3_000.msg",
       "original_size": 2664,
-      "patched_size": 2668,
+      "patched_size": 2706,
       "original_sha256": "a828cf7ad2b3092496682e7d7aff710f23eb2d9a8bfbdde8d26dfe4504321f40",
-      "patched_sha256": "af3d4787a39ed6c5673464d884f91f4c12672f3aa1a4ac3d1033d74f13e38128"
+      "patched_sha256": "0c417bdb945257e56f23533f5f3d3eb43818b49365133d53b6d654c7201cb41f"
     },
     {
       "path": "media/robdef.rbs",
@@ -125,11 +125,18 @@
       "patched_sha256": "a68e87a59d8260ece7e8bafe4c34d1cbca12d8a6487ae9252174c03b91995848"
     },
     {
+      "path": "media/creditroll/creditroll.cdt",
+      "original_size": 8030,
+      "patched_size": 8118,
+      "original_sha256": "379479c826cf139e9dbddcbe534986e84d874e04cf6be06b5bf86e590805724a",
+      "patched_sha256": "72ca9a2894ddf4d1f3b6b0e83397061ca7ff20f761918ca0a99bb6f03705e55c"
+    },
+    {
       "path": "Default.xbe",
       "original_size": 6246400,
       "patched_size": 6250496,
       "original_sha256": "e00a09a984efc8b4a322ac8e9995ff82b387aac20a32601ba7188bb426f19277",
-      "patched_sha256": "b9026f2d32147622dd10f7181aa068dfeb568cab96c9f174521a82c9f4bcac51"
+      "patched_sha256": "9d8c5c3d42bcb682495d21babd76efc4efd44a8aafd5f5d97743647a145f35c3"
     },
     {
       "path": "media/fix/ESRB.amt",
@@ -150,10 +157,12 @@
   ],
   "original_iso_untouched": true,
   "korean_selected_automatically": true,
-  "runtime_verified": true,
+  "runtime_verified": false,
   "character_names": 61,
   "character_records": 62,
   "start_text": "START 버튼을 눌러 주세요.",
+  "credit_heading": "Localized into Korean by",
+  "credit_name": "GiKakNo",
   "subtitle_outline": {
     "enabled": true,
     "color": "black",
@@ -177,57 +186,7 @@
     "relocated_shared_page_counters": 28,
     "header_size": 28080,
     "code_sha256": "89b07a316cee3987043af768dab9b6adba87ab64cf76bb284e4ea62bad7246af",
-    "mobile_visual_verification": true,
+    "mobile_visual_verification": false,
     "menu_wrapper_va": "0x6270d0"
-  },
-  "verification_scope": {
-    "device": "Android 13, Adreno 740",
-    "installed_apk": [
-      "opening",
-      "title",
-      "player select"
-    ],
-    "native_android_runner": [
-      "menu",
-      "training",
-      "9 character changes",
-      "color select",
-      "training fight, 10200 frames, exit 0"
-    ],
-    "full_game": false,
-    "monitor_test": "audio-report.json",
-    "exe_results": [
-      {
-        "version": "v0.9",
-        "input_type": "v0.8",
-        "size": 1168506880,
-        "source_sha256": "81d13c30379430e11d819f27441b63b2c9702247e2c3bd7096a69ab78a3cb7da",
-        "target_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
-        "source_files_verified": 6316,
-        "patch_files_verified": 17,
-        "source_preserved": true
-      },
-      {
-        "version": "v0.9",
-        "input_type": "JP",
-        "size": 1168506880,
-        "source_sha256": "8e1784cb2baebf659e191c92e57574c1c13395ab77faed6b1133cf77f0288ecb",
-        "target_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
-        "source_files_verified": 6316,
-        "patch_files_verified": 17,
-        "source_preserved": true
-      },
-      {
-        "version": "v0.9",
-        "input_type": "JP",
-        "size": 1168506880,
-        "source_sha256": "08fb21d276b81315a656c33dc27e9fa30315a4b1a8c6dbece247a0b5d96988a4",
-        "target_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
-        "source_files_verified": 6316,
-        "patch_files_verified": 17,
-        "source_preserved": true
-      }
-    ]
-  },
-  "heading_font": "Noto Sans KR VF 680, black outline"
+  }
 }

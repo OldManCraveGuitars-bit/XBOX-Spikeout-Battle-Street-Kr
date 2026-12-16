@@ -1,4 +1,4 @@
-"""Spikeout Battle Street Korean v0.9: Windows GUI and testable CLI."""
+"""Spikeout Battle Street Korean v1.0: Windows GUI and testable CLI."""
 from pathlib import Path
 import argparse,json,queue,sys,threading,time,traceback
 from engine import apply, PatchError
@@ -26,31 +26,31 @@ def extract_apk(path):
 def gui():
     import tkinter as tk
     from tkinter import ttk,filedialog,messagebox
-    root=tk.Tk();root.title('Spikeout Battle Street 한국어 패처 v0.9 · Integrated QA2 코드 13')
+    root=tk.Tk();root.title('Spikeout Battle Street 한국어 패처 v1.0 · Integrated QA2 코드 13')
     root.geometry('750x585');root.minsize(708,545)
     style=ttk.Style(root);style.theme_use('vista' if 'vista' in style.theme_names() else 'clam')
     style.configure('TLabel',font=('맑은 고딕',10));style.configure('TButton',font=('맑은 고딕',10))
     outer=ttk.Frame(root,padding=24);outer.pack(fill='both',expand=True)
     ttk.Label(outer,text='Spikeout Battle Street',font=('맑은 고딕',20,'bold')).pack(anchor='w')
-    ttk.Label(outer,text='한국어 패치 v0.9 · Integrated QA2   |   이미 v0.9를 쓴다면 APK만 업데이트하세요.').pack(anchor='w',pady=(3,18))
-    source=tk.StringVar();output=tk.StringVar();status=tk.StringVar(value='일본판 ISO·XISO 또는 v0.8 한글 XISO를 선택하세요.')
+    ttk.Label(outer,text='비공식 한글패치 정식 버전 v1.0   |   Korean localization by GiKakNo').pack(anchor='w',pady=(3,18))
+    source=tk.StringVar();output=tk.StringVar();status=tk.StringVar(value='일본판 ISO·XISO 또는 v0.8·v0.9 한글 XISO를 선택하세요.')
     def select_source():
-        p=filedialog.askopenfilename(title='일본판 또는 v0.8 ISO 선택',filetypes=[('Xbox ISO / XISO','*.iso'),('모든 파일','*.*')])
+        p=filedialog.askopenfilename(title='일본판 또는 한글 v0.8·v0.9 ISO 선택',filetypes=[('Xbox ISO / XISO','*.iso'),('모든 파일','*.*')])
         if p:
             source.set(p)
-            if not output.get():output.set(str(Path(p).with_name('Spikeout-Battle-Street-KO-0.9.xiso.iso')))
+            if not output.get():output.set(str(Path(p).with_name('Spikeout-Battle-Street-KO-1.0.xiso.iso')))
     def select_output():
         p=filedialog.asksaveasfilename(title='새 한국어 XISO 저장 위치',defaultextension='.iso',
-            initialfile='Spikeout-Battle-Street-KO-0.9.xiso.iso',filetypes=[('Xbox XISO','*.iso')])
+            initialfile='Spikeout-Battle-Street-KO-1.0.xiso.iso',filetypes=[('Xbox XISO','*.iso')])
         if p:output.set(p)
     inputs=[]
-    for title,var,command in [('입력 ISO · 일본판 또는 v0.8',source,select_source),('저장할 XISO',output,select_output)]:
+    for title,var,command in [('입력 ISO · 일본판 또는 v0.8·v0.9',source,select_source),('저장할 XISO',output,select_output)]:
         ttk.Label(outer,text=title).pack(anchor='w')
         row=ttk.Frame(outer);row.pack(fill='x',pady=(4,12))
         entry=ttk.Entry(row,textvariable=var);entry.pack(side='left',fill='x',expand=True)
         button=ttk.Button(row,text='찾아보기',command=command);button.pack(side='left',padx=(8,0))
         inputs.extend((entry,button))
-    ttk.Label(outer,text='한글 타이틀 · 가는 메뉴 제목과 검은 테두리 · 캐릭터 이름 61종\n빠른 저장·동영상 음성 수정 · 기존 hakuX Integrated QA2를 삭제하지 말고 업데이트하세요.',wraplength=680).pack(anchor='w',pady=(0,12))
+    ttk.Label(outer,text='대사와 메뉴 번역 검수 · 엔딩 크레딧 추가 · 검은 테두리 자막\nQA2 코드 13을 이미 설치했다면 게임만 패치하세요. 기존 앱은 삭제하지 마세요.',wraplength=680).pack(anchor='w',pady=(0,12))
     progress=ttk.Progressbar(outer,maximum=100);progress.pack(fill='x')
     ttk.Label(outer,textvariable=status,wraplength=680).pack(anchor='w',pady=(8,8))
     log=tk.Text(outer,height=4,font=('Consolas',9),wrap='word',state='disabled')
@@ -62,7 +62,7 @@ def gui():
         nonlocal running
         if running:return
         if not source.get() or not output.get():
-            messagebox.showerror('파일 선택','원본 ISO와 저장할 XISO 위치를 선택해주세요.');return
+            messagebox.showerror('파일 선택','원본 ISO와 저장할 XISO 위치를 선택해 주세요.');return
         src,dst=source.get(),output.get();running=True;cancel.clear();start_button.configure(state='disabled')
         for w in inputs:w.configure(state='disabled')
         cancel_button.configure(state='normal');progress['value']=0

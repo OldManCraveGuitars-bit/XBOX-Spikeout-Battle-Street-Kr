@@ -1,0 +1,34 @@
+{
+  "credit_heading": "Localized into Korean by",
+  "name": "GiKakNo",
+  "groups_preserved": 26,
+  "original_names_preserved": 152,
+  "groups_now": 27,
+  "x86_cdt_load": true,
+  "x86_font_registration": true,
+  "x86_draw_calls": true,
+  "x86_logo_position": true,
+  "original_logo_preserved": true,
+  "heading_center": [
+    320,
+    136
+  ],
+  "name_center": [
+    320,
+    172
+  ],
+  "previous_name_y": 76,
+  "logo_top_when_credit_centered": 476,
+  "scroll_length_added": 96,
+  "native_font_widths": [
+    [
+      184,
+      63
+    ],
+    [
+      233,
+      81
+    ]
+  ],
+  "device_ending_tested": false
+}

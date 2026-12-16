@@ -1,6 +1,6 @@
 # hakuX Integrated QA2 · 코드 13
 
-**[Android APK 다운로드](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13.apk)** · [대응 소스와 라이선스](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13-source.zip) · [SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v0.9/hakuX-Integrated-QA2-code13-SHA256SUMS.txt)
+**[Android APK 다운로드](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v1.0/hakuX-Integrated-QA2-code13.apk)** · [대응 소스와 라이선스](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v1.0/hakuX-Integrated-QA2-code13-source.zip) · [SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Spikeout-Battle-Street-Kr/releases/download/v1.0/hakuX-Integrated-QA2-code13-SHA256SUMS.txt)
 
 중간 저장 후 캐시를 정리하는 시간을 줄였습니다. 스파이크아웃에서는 로그아웃해도 열려 있는 Xbox Live 캐시 파일 때문에 중간 저장이 막히던 문제도 고쳤습니다. 실제 게임 세이브를 기록 중일 때는 계속 중간 저장을 차단합니다.
 
@@ -16,7 +16,9 @@
 
 패키지는 `com.rfandango.haku_x.integratedqa`, 버전은 `1.3.0-integrated-qa2-savefix`입니다. 초기 동작을 확인한 환경은 Android 13, Adreno 740, Turnip Gen8 V38입니다. QA2는 디버깅이 가능한 테스트 빌드입니다. 신뢰하는 기기에서 사용하고 개인정보가 들어 있는 전체 백업은 공개하지 마세요.
 
-## 노바 중간 저장 검증
+## 노바 중간 저장 검증 · 게임 v0.9
+
+v1.0에도 같은 코드 13 APK를 제공합니다. 아래 측정은 한글판 v0.9를 사용했습니다.
 
 노바에서 Xbox Live 로그인 상태와 로그아웃 상태, 트레이닝 대전 중에 각각 저장과 불러오기를 확인했습니다. 온라인 대전 연결까지 복원되는지는 확인하지 않았습니다. 테스트에서는 캐시를 처음 복사하는 데 4.74초가 걸렸습니다. 이후 측정값은 아래와 같습니다. 기기와 캐시 크기에 따라 시간은 달라집니다.
 

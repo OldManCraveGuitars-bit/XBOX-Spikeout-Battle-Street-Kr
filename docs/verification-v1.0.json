@@ -1,0 +1,113 @@
+{
+  "version": "v1.0",
+  "passed": true,
+  "image": {
+    "sha256": "076a590deb1edeb0d1249aa30bfa8e1e671d881c9554bfa17c1bc74616ab2479",
+    "files": 6316,
+    "changed": 18,
+    "size": 1168506880
+  },
+  "message_groups": 10,
+  "japanese_messages": 1108,
+  "dialogue": 448,
+  "system": 660,
+  "executable_texts": 29,
+  "changes_vs_v09": {
+    "FI4_000": 9,
+    "JA2_000": 7,
+    "JR1_000": 22,
+    "JR2_000": 16,
+    "JR4_000": 21,
+    "JR5_000": 21,
+    "MI4_000": 10,
+    "OPENING": 9,
+    "SYSTEM": 65,
+    "VO3_000": 11,
+    "XBE": 5
+  },
+  "total_text_edits": 196,
+  "dialogue_edits": 126,
+  "translated_japanese_left": 0,
+  "full_width_spaces": 0,
+  "format_tokens_preserved": true,
+  "dialogue_line_limit": 2,
+  "movie_streams_byte_identical": 15,
+  "movie_cues": 277,
+  "scene_cues_resolved": 72,
+  "scripts_unchanged": 28,
+  "fonts": [
+    {
+      "font": "FOTsuraProDB14a4.BMF",
+      "glyphs_verified": 673,
+      "original_x86_initializer": true,
+      "original_x86_renderer": true,
+      "initializer_allocation_bytes": 176,
+      "passed": true
+    },
+    {
+      "font": "FOTsuraProDB18a4.BMF",
+      "glyphs_verified": 673,
+      "original_x86_initializer": true,
+      "original_x86_renderer": true,
+      "initializer_allocation_bytes": 176,
+      "passed": true
+    },
+    {
+      "font": "arialB14.BMF",
+      "glyphs_verified": 8,
+      "original_x86_initializer": true,
+      "original_x86_renderer": true,
+      "initializer_allocation_bytes": 176,
+      "passed": true
+    }
+  ],
+  "alternate_headings": 56,
+  "cast_names": 61,
+  "cast_records": 62,
+  "section_digests_checked": 399,
+  "xbe_payload_changes_from_v09": [
+    "logon_R",
+    "ssn_sysl"
+  ],
+  "credits": {
+    "credit_heading": "Localized into Korean by",
+    "name": "GiKakNo",
+    "groups_preserved": 26,
+    "original_names_preserved": 152,
+    "groups_now": 27,
+    "x86_cdt_load": true,
+    "x86_font_registration": true,
+    "x86_draw_calls": true,
+    "x86_logo_position": true,
+    "original_logo_preserved": true,
+    "heading_center": [
+      320,
+      136
+    ],
+    "name_center": [
+      320,
+      172
+    ],
+    "previous_name_y": 76,
+    "logo_top_when_credit_centered": 476,
+    "scroll_length_added": 96,
+    "native_font_widths": [
+      [
+        184,
+        63
+      ],
+      [
+        233,
+        81
+      ]
+    ],
+    "device_ending_tested": false
+  },
+  "full_playthrough": false,
+  "device_v10_tested": false,
+  "story_finale_script": "staffroll",
+  "finale_subtitle_cues": 18,
+  "separate_unreferenced_endroll_script": "ENDROLL.etc is not referenced by story.ssd. Preserved, not counted.",
+  "attract_mode_opening_cues": 10,
+  "opening_matches_attract_mode": true
+}

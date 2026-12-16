@@ -1,39 +1,49 @@
 {
-  "passed": true,
-  "exe_sha256": "7be6e4a157afd4fd5f446e80ff245146ca49967ade0f7eecefbe6ed8b724b20b",
+  "exe_sha256": "2aa9cd6a6e1f0777644788950c69ab356b365a5272a60d3c295fb137a2238efe",
   "apk_extracted_sha256": "2eb3a23db61df7eda73d991a3dc5581c5703041fac941ae721c6f23e4aaa9b52",
   "checks": [
     {
-      "version": "v0.9",
+      "version": "v1.0",
+      "input_type": "v0.9",
+      "size": 1168506880,
+      "source_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
+      "target_sha256": "076a590deb1edeb0d1249aa30bfa8e1e671d881c9554bfa17c1bc74616ab2479",
+      "source_files_verified": 6316,
+      "patch_files_verified": 18,
+      "source_preserved": true
+    },
+    {
+      "version": "v1.0",
       "input_type": "v0.8",
       "size": 1168506880,
       "source_sha256": "81d13c30379430e11d819f27441b63b2c9702247e2c3bd7096a69ab78a3cb7da",
-      "target_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
+      "target_sha256": "076a590deb1edeb0d1249aa30bfa8e1e671d881c9554bfa17c1bc74616ab2479",
       "source_files_verified": 6316,
-      "patch_files_verified": 17,
+      "patch_files_verified": 18,
       "source_preserved": true
     },
     {
-      "version": "v0.9",
-      "input_type": "JP",
-      "size": 1168506880,
-      "source_sha256": "8e1784cb2baebf659e191c92e57574c1c13395ab77faed6b1133cf77f0288ecb",
-      "target_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
-      "source_files_verified": 6316,
-      "patch_files_verified": 17,
-      "source_preserved": true
-    },
-    {
-      "version": "v0.9",
+      "version": "v1.0",
       "input_type": "JP",
       "size": 1168506880,
       "source_sha256": "08fb21d276b81315a656c33dc27e9fa30315a4b1a8c6dbece247a0b5d96988a4",
-      "target_sha256": "a9fb4d71af08742ae872f469b7af9e0168cd42c4c284d84e61f7e338a52b8d9d",
+      "target_sha256": "076a590deb1edeb0d1249aa30bfa8e1e671d881c9554bfa17c1bc74616ab2479",
       "source_files_verified": 6316,
-      "patch_files_verified": 17,
+      "patch_files_verified": 18,
+      "source_preserved": true
+    },
+    {
+      "version": "v1.0",
+      "input_type": "JP",
+      "size": 1168506880,
+      "source_sha256": "8e1784cb2baebf659e191c92e57574c1c13395ab77faed6b1133cf77f0288ecb",
+      "target_sha256": "076a590deb1edeb0d1249aa30bfa8e1e671d881c9554bfa17c1bc74616ab2479",
+      "source_files_verified": 6316,
+      "patch_files_verified": 18,
       "source_preserved": true
     }
   ],
-  "overwrite_rejected": true,
-  "v09_rejected": true
+  "passed": true,
+  "v10_rejected": true,
+  "overwrite_rejected": true
 }

@@ -159,13 +159,15 @@ def apply(source, destination, bundle, notify=lambda percent,message:None, cance
                     check();hasher.update(chunk);read+=len(chunk)
                     notify(1+read/disc.length*14,'원본 ISO를 확인하고 있습니다.')
             source_sha=hasher.hexdigest()
-            if source_sha==metadata['target_sha256']:raise PatchError('이미 v0.9 한글판입니다.')
-            upgrade=source_sha==metadata['v08_sha256']
+            if source_sha==metadata['target_sha256']:raise PatchError('이미 v1.0 한글판입니다.')
+            upgrade = next((key for key in ('v08', 'v09')
+                            if metadata[key + '_sha256'] == source_sha), None)
+            input_type = {'v08': 'v0.8', 'v09': 'v0.9', None: 'JP'}[upgrade]
             if upgrade:
                 for row in manifest['files']:
                     patch=patches.get(row['path'],{})
-                    if 'v08' in patch:
-                        patch.update(patch['v08'])
+                    if upgrade in patch:
+                        patch.update(patch[upgrade])
                         row.update(size=patch['original_size'],sha256=patch['original_sha256'])
             for row in manifest['files']:
                 safe_path(row['path'])
@@ -194,7 +196,7 @@ def apply(source, destination, bundle, notify=lambda percent,message:None, cance
                     raise PatchError('패치 차분 검사가 실패했습니다: '+path)
                 replacements[path]=result
             if verify_only:
-                return dict(version=metadata['version'],input_type='v0.8' if upgrade else 'JP',verified_only=True,source_sha256=source_sha,
+                return dict(version=metadata['version'],input_type=input_type,verified_only=True,source_sha256=source_sha,
                             source_files_verified=6316,patch_files_verified=len(replacements))
             root,nodes,size=layout(manifest,patches)
             if size!=metadata['target_size']:raise PatchError('출력 이미지 크기 검사가 실패했습니다.')
@@ -233,7 +235,7 @@ def apply(source, destination, bundle, notify=lambda percent,message:None, cance
             # Windows rename fails if a destination appeared concurrently.
             temporary.rename(destination);temporary=None
             notify(100,'한국어 패치를 완료했습니다.')
-            return dict(version=metadata['version'],input_type='v0.8' if upgrade else 'JP',output=str(destination),size=size,
+            return dict(version=metadata['version'],input_type=input_type,output=str(destination),size=size,
                         source_sha256=source_sha,target_sha256=actual,source_files_verified=6316,
                         patch_files_verified=len(replacements),source_preserved=True)
     finally:
